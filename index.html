@@ -25,7 +25,7 @@
   <div id="homeResults" class="home-results" hidden></div>
   <div id="homeMain">
     <nav class="filters home-jump" id="homeJump" aria-label="Разделы главной">
-      <button class="fchip" data-to="newSec">Новинки</button>
+      <button class="fchip" data-to="newSec">Книги</button>
       <button class="fchip" data-to="classicSec">Классика</button>
       <button class="fchip" data-to="authorsSec">Авторы</button>
       <button class="fchip" data-to="newsSec">Новости</button>
@@ -43,7 +43,7 @@
     </button>
 
     <section id="newSec" class="home-sec">
-      <h2 class="sec">Новинки</h2>
+      <h2 class="sec">Книги</h2>
       <div class="filters" id="genreChips" role="toolbar" aria-label="Жанр"></div>
       <ul class="hrow" id="newRow"></ul>
       <p class="muted home-note" id="newNote" hidden></p>
@@ -208,6 +208,14 @@
 </div>
 
 <div class="sel-bar" id="selBar" hidden><span class="color-dots" id="selColors"></span><button id="selNote">Заметка</button></div>
+
+<section class="all-books" id="allBooks" hidden aria-labelledby="allTitle">
+  <header class="all-head">
+    <button class="all-back" id="allBack" aria-label="Назад">←</button>
+    <div><h2 class="all-title" id="allTitle"></h2><p class="all-count" id="allCount"></p></div>
+  </header>
+  <ul class="all-grid" id="allGrid"></ul>
+</section>
 
 <div class="sheet tall" id="bookSheet" hidden>
   <div class="grip"></div>

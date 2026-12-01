@@ -1,5 +1,6 @@
 // Робот главной: раз в день собирает data/home.json
 //   — новинки FantLab (описание, жанры, обложка),
+//   — лучшие книги каждого жанра (FantLab «Подбор по жанрам»),
 //   — новости из нескольких литературных лент.
 // Запуск: node tools/build-home.mjs   (Node 20+, без npm-пакетов)
 // Запускает его GitHub (.github/workflows/home.yml), но можно и руками.
@@ -30,15 +31,17 @@ const NEWS_PER_SOURCE = 15;
 // Порядок вкладок на главной. Жанр FantLab (метка из классификатора, группа
 // «Жанры/поджанры») попадает во вкладку, если подходит под regexp.
 // Порядок проверки важен: «Технофэнтези» — это фэнтези, а не фантастика.
+// wg — номера жанров на странице FantLab «Подбор по жанрам» (fantlab.ru/bygenre): по ним
+// берём самые читаемые книги жанра. Несколько номеров — отдельные запросы, списки сливаются.
 const TABS = [
-  { id: 'fantasy',   name: 'Фэнтези',            re: /фэнтези/ },
-  { id: 'sf',        name: 'Фантастика',         re: /фантастик|киберпанк|космоопер|постапокалип|антиутоп|альтернативн/ },
-  { id: 'horror',    name: 'Мистика и ужасы',    re: /мистик|хоррор|ужас/ },
-  { id: 'detective', name: 'Детективы и триллеры', re: /детектив|триллер/ },
-  { id: 'romance',   name: 'Любовный роман',     re: /любовн/ },
-  { id: 'prose',     name: 'Проза',              re: /реализм|проза/ },
-  { id: 'fairytale', name: 'Сказки',             re: /сказк|притч/ },
-  { id: 'humor',     name: 'Юмор',               re: /юмор|сатир/ },
+  { id: 'fantasy',   name: 'Фэнтези',            re: /фэнтези/,  wg: [19] },
+  { id: 'sf',        name: 'Фантастика',         re: /фантастик|киберпанк|космоопер|постапокалип|антиутоп|альтернативн/, wg: [1] },
+  { id: 'horror',    name: 'Мистика и ужасы',    re: /мистик|хоррор|ужас/, wg: [30, 31] },
+  { id: 'detective', name: 'Детективы и триллеры', re: /детектив|триллер/, wg: [34, 225] },
+  { id: 'romance',   name: 'Любовный роман',     re: /любовн/,  wg: [36] },
+  { id: 'prose',     name: 'Проза',              re: /реализм|проза/, wg: [160] },
+  { id: 'fairytale', name: 'Сказки',             re: /сказк|притч/, wg: [32] },
+  { id: 'humor',     name: 'Юмор',               re: /юмор|сатир/, wg: [48] },
 ];
 
 // ---------- Источники новостей ----------
@@ -206,6 +209,88 @@ async function buildBooks() {
   return books;
 }
 
+// ---------- Лучшее по жанрам ----------
+// Страница сайта FantLab «Подбор по жанрам» (у API такого списка нет): 50 произведений за запрос.
+// Берём две сортировки — «по числу оценок» (самые читаемые) и «по рейтингу» (от MIN_TOP_VOTES оценок).
+// Описание тут не храним (файл был бы огромным) — карточка дозагружает его с FantLab сама.
+// Обложку берём из /work/{id} один раз: дальше — из прошлого data/home.json.
+const TOP_SORTS = ['marks', 'rating'];
+const MIN_TOP_VOTES = 300;
+const MAX_TOP = 100;                 // на вкладку не больше
+const NOT_BOOK = /цикл|сценари|стать|эссе|отрыв|рецензи|интервью|очерк|либретто|монографи|справочник/i;
+
+let lastSite = 0;
+async function fantlabSite(path) {
+  const wait = lastSite + PAUSE * 3 - Date.now();
+  if (wait > 0) await sleep(wait);
+  try { return await getText(SITE + path); } finally { lastSite = Date.now(); }
+}
+
+// строки таблицы: «Автор <a href=/work123 …>«Название / Original»</a> (Роман, 1955 г.)» … «9.11 (12565)»
+function parseByGenre(html) {
+  const out = [];
+  const rows = html.match(/<span class="hidden-numbers">\d+\. <\/span>[\s\S]*?<\/tr>/g) || [];
+  for (const r of rows) {
+    const m = r.match(/<\/span>([\s\S]*?)<a href=\/work(\d+)[^>]*>([\s\S]*?)<\/a>(?:<font[^>]*>\s*\(([^)]*)\)<\/font>)?/);
+    if (!m) continue;
+    const meta = oneLine(m[4] || '');
+    const type = meta.split(',')[0].trim();
+    if (NOT_BOOK.test(type)) continue;
+    const votes = +((r.match(/<nobr>[\d.]+\s*\((\d+)\)<\/nobr>/) || [])[1] || 0);
+    const title = oneLine(m[3]).replace(/^«|»$/g, '').split(' / ')[0].trim();
+    if (!title) continue;
+    out.push({
+      workId: +m[2], title, author: oneLine(m[1]), type,
+      year: +((meta.match(/(\d{4}) г\./) || [])[1] || 0) || null, votes,
+    });
+  }
+  return out;
+}
+
+async function buildTop(prevTop) {
+  const cache = new Map((prevTop || []).map((b) => [b.workId, b]));
+  const byId = new Map();            // workId → книга (жанры копятся, если книга в нескольких вкладках)
+  for (const tab of TABS) {
+    const found = [];
+    let failed = false;
+    for (const wg of tab.wg) for (const sort of TOP_SORTS) {
+      try {
+        const rows = parseByGenre(await fantlabSite(`/bygenre?sort=${sort}&wg${wg}=on`));
+        if (!rows.length) throw new Error('не нашёл списка');
+        found.push(...rows.filter((x) => sort === 'marks' || x.votes >= MIN_TOP_VOTES));
+      } catch (e) { failed = true; console.warn(`  ! ${tab.name} (wg${wg}, ${sort}): ${e.message}`); }
+    }
+    // популярные вперёд, без повторов
+    const seen = new Set();
+    let list = found.sort((a, b) => b.votes - a.votes).filter((x) => !seen.has(x.workId) && seen.add(x.workId)).slice(0, MAX_TOP);
+    if (!list.length && failed) {
+      list = (prevTop || []).filter((b) => b.genres.includes(tab.id));   // сайт не ответил — берём прошлое
+      console.warn(`  ! ${tab.name}: из прошлого файла ${list.length}`);
+    }
+    for (const x of list) {
+      if (!byId.has(x.workId)) {
+        let cover = cache.get(x.workId)?.cover;
+        if (cover === undefined) {
+          try {
+            const w = await fantlab(`/work/${x.workId}`);
+            cover = w.image ? SITE + w.image.replace(/\?.*$/, '') : null;
+          } catch (e) { cover = null; console.warn(`  ! обложка ${x.workId}: ${e.message}`); }
+        }
+        byId.set(x.workId, {
+          id: `fl-w${x.workId}`, workId: x.workId, editionId: null,
+          title: x.title, authors: x.authors || [x.author].filter(Boolean),
+          year: x.year, type: x.type || '', votes: x.votes || 0,
+          genres: [], cover, url: `${SITE}/work${x.workId}`,
+        });
+      }
+      const b = byId.get(x.workId);
+      if (!b.genres.includes(tab.id)) b.genres.push(tab.id);
+    }
+    console.log(`  ${tab.name}: ${list.length}`);
+  }
+  return [...byId.values()];
+}
+
 function buildGenres(books) {
   const count = {};
   for (const b of books) for (const g of b.genres) count[g] = (count[g] || 0) + 1;
@@ -301,20 +386,22 @@ async function main() {
     console.warn('! FantLab не отдал книг — оставляю книги из прошлого файла');
     books = prev.books;
   }
-  const genres = buildGenres(books);
+  console.log('Лучшее по жанрам…');
+  const top = await buildTop(prev?.top);
+  const genres = buildGenres([...books, ...top]);
 
   console.log('Новости…');
   const news = await buildNews(prev?.news || []);
 
-  const body = { genres, books, news };
+  const body = { genres, books, top, news };
   // Если по сути ничего не изменилось — сохраняем старую дату: файл не меняется, коммита не будет.
-  const same = prev && JSON.stringify({ genres: prev.genres, books: prev.books, news: prev.news }) === JSON.stringify(body);
+  const same = prev && JSON.stringify({ genres: prev.genres, books: prev.books, top: prev.top, news: prev.news }) === JSON.stringify(body);
   const result = { updated: same ? prev.updated : new Date().toISOString(), ...body };
 
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(result, null, 1) + '\n', 'utf8');
 
-  const perTab = genres.map((g) => `${g.name} ${books.filter((b) => b.genres.includes(g.id)).length}`).join(', ');
+  const perTab = genres.map((g) => `${g.name} ${books.filter((b) => b.genres.includes(g.id)).length}+${top.filter((b) => b.genres.includes(g.id)).length}`).join(', ');
   console.log(`Готово: книг ${books.length} (без жанров ${books.filter((b) => !b.genres.length).length}), вкладки: ${perTab}; новостей ${news.length}${same ? ' (без изменений)' : ''}`);
 }
 

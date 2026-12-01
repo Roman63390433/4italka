@@ -6,12 +6,13 @@ import { searchWorks, workDetails } from "./fantlab.js";
 import { addWish, sameBook, litresUrl } from "./wish.js";
 import { showWish } from "./wish-ui.js";
 import { listBooks } from "./storage.js";
-import { openSheet, closeSheet, toast } from "./sheet.js";
+import { openSheet, closeSheet, toast, pushLayer, back } from "./sheet.js";
 import { coverEl } from "./covers.js";
 import { importFiles, renderShelf } from "./shelf.js";
 
 const $ = id => document.getElementById(id);
 const GENRE_KEY = "chitalka.homeGenre";
+const ROW_MAX = 15;          // в ряду столько книг, остальные — в окне «Все»
 let home = null, catalog = null, loaded = null;
 let genre = localStorage.getItem(GENRE_KEY) || "all";
 let newsOpen = false;
@@ -34,6 +35,7 @@ export function initHome(opts) {
   document.querySelectorAll("#homeJump button").forEach(b =>
     b.onclick = () => $(b.dataset.to)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   $("newsMore").onclick = () => { newsOpen = !newsOpen; renderNews(); };
+  $("allBack").onclick = back;
 }
 
 // загрузить данные (один раз; при каждом показе главной — перерисовать)
@@ -65,24 +67,69 @@ function renderDay() {
 function renderNew() {
   const chips = $("genreChips"), row = $("newRow"), note = $("newNote");
   chips.innerHTML = ""; row.innerHTML = "";
-  if (!home || !home.books.length) {
+  if (!home || !(home.books.length || home.top.length)) {
     chips.hidden = true;
     note.hidden = false;
     note.textContent = "Новинки появятся, когда телефон будет в сети.";
     return;
   }
   note.hidden = true;
-  const used = home.genres.filter(g => home.books.some(b => b.genres.includes(g.id)));
+  const used = home.genres.filter(g => genreBooks(g.id).length);
   if (genre !== "all" && !used.some(g => g.id === genre)) genre = "all";
   chips.hidden = !used.length;
-  for (const g of [{ id: "all", name: "Все" }, ...used]) {
+  for (const g of [{ id: "all", name: "Новинки" }, ...used]) {
     const c = h("button", "fchip" + (g.id === genre ? " on" : ""), g.name);
     c.setAttribute("aria-pressed", g.id === genre);
     c.onclick = () => { genre = g.id; localStorage.setItem(GENRE_KEY, genre); renderNew(); row.scrollLeft = 0; };
     chips.appendChild(c);
   }
-  const list = genre === "all" ? home.books : home.books.filter(b => b.genres.includes(genre));
-  for (const b of list) row.appendChild(tile(b.title, b.authors[0], b.cover, () => showFantlab(b)));
+  const list = genre === "all" ? home.books : genreBooks(genre);
+  const name = genre === "all" ? "Новинки" : used.find(g => g.id === genre).name;
+  fillRow(row, list.map(b => ({ title: b.title, author: b.authors[0], cover: b.cover, tap: () => showFantlab(b) })), name);
+}
+
+// книги жанра: сначала новинки, потом самые читаемые на FantLab (без повторов)
+function genreBooks(id) {
+  const seen = new Set();
+  return [...home.books, ...home.top].filter(b => b.genres.includes(id) && !seen.has(b.id) && seen.add(b.id));
+}
+
+// ряд вбок: первые ROW_MAX книг, в конце плитка-стрелка «Все N» → окно со всеми книгами раздела
+function fillRow(row, items, title) {
+  for (const it of items.slice(0, ROW_MAX)) row.appendChild(tile(it.title, it.author, it.cover, it.tap));
+  if (items.length <= ROW_MAX) return;
+  const li = h("li");
+  const btn = h("button", "tile-btn tile-more");
+  const box = h("span", "more-box");
+  box.append(h("span", "more-arrow", "→"), h("span", "more-n", `Все ${items.length}`));
+  btn.appendChild(box);
+  btn.setAttribute("aria-label", `${title}: все книги, ${items.length}`);
+  btn.onclick = () => showAll(title, items);
+  li.appendChild(btn);
+  row.appendChild(li);
+}
+
+// ================= окно «Все книги раздела» =================
+// Отдельный слой поверх главной: «назад» (стрелка или системная кнопка) закрывает его,
+// карточка книги открывается поверх окна.
+function showAll(title, items) {
+  const box = $("allBooks"), grid = $("allGrid");
+  $("allTitle").textContent = title;
+  $("allCount").textContent = `${items.length} ${plural(items.length, "книга", "книги", "книг")}`;
+  grid.innerHTML = "";
+  for (const it of items) grid.appendChild(tile(it.title, it.author, it.cover, it.tap));
+  box.hidden = false;
+  box.scrollTop = 0;
+  document.body.classList.add("no-scroll");
+  if (!box._layer) {
+    box._layer = true;
+    pushLayer("all", () => { box.hidden = true; box._layer = false; document.body.classList.remove("no-scroll"); });
+  }
+}
+
+function plural(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
 }
 
 // обложка + название + автор (для рядов, которые листаются вбок)
@@ -105,7 +152,7 @@ function renderClassic() {
     const sec = h("section", "coll");
     sec.appendChild(h("h3", "coll-title", c.name));
     const row = h("ul", "hrow");
-    for (const b of collectionBooks(catalog, c)) row.appendChild(tile(b.title, b.author, null, () => showClassic(b)));
+    fillRow(row, collectionBooks(catalog, c).map(b => ({ title: b.title, author: b.author, cover: null, tap: () => showClassic(b) })), c.name);
     sec.appendChild(row);
     box.appendChild(sec);
   }
@@ -202,8 +249,10 @@ async function runSearch() {
   // новинки (в том числе по названию жанра)
   if (home) {
     const gname = id => home.genres.find(g => g.id === id)?.name || "";
-    const fresh = matchBooks(home.books, q, b => [b.title, ...b.authors, ...b.genres.map(gname)]);
-    if (fresh.length) box.appendChild(resultGroup("Новинки", fresh.slice(0, 10).map(b => ({
+    const seen = new Set();
+    const pool = [...home.books, ...home.top].filter(b => !seen.has(b.id) && seen.add(b.id));
+    const fresh = matchBooks(pool, q, b => [b.title, ...b.authors, ...b.genres.map(gname)]);
+    if (fresh.length) box.appendChild(resultGroup("Новинки и лучшее", fresh.slice(0, 20).map(b => ({
       title: b.title, sub: b.authors.join(", "), tap: () => showFantlab(b),
     }))));
   }
@@ -257,8 +306,14 @@ function resultList(items) {
   return ul;
 }
 
-async function openShelfBook(b) {
+// уйти с главной: закрыть карточку и окно «Все», если оно открыто
+async function leaveHome() {
   await closeSheet();
+  if (!$("allBooks").hidden) await new Promise(r => { window.addEventListener("popstate", r, { once: true }); back(); });
+}
+
+async function openShelfBook(b) {
+  await leaveHome();
   showShelf();
   if (b.wish) showWish(b.id); else openBook(b.id);
 }
@@ -330,7 +385,7 @@ async function showFantlab(b) {
       renderShelf();
       want.textContent = r?.existed ? "Уже на полке" : "На полке ✓";
       toast(r?.existed ? `«${b.title}» уже на полке` : `«${b.title}» — в «Хочу прочитать»`, 3200,
-        { text: "Полка", fn: () => { closeSheet().then(showShelf); } });
+        { text: "Полка", fn: () => { leaveHome().then(showShelf); } });
     } catch (e) {
       want.disabled = false;
       toast("Не удалось сохранить: " + e.message, 5000);

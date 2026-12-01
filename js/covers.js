@@ -21,6 +21,7 @@ export function coverEl(b, size = "") {
     if (b.cover) { url = URL.createObjectURL(b.cover); coverUrls.push(url); }
     const img = document.createElement("img");
     img.src = url; img.alt = "";
+    if (!b.cover) img.loading = "lazy";   // картинки из сети — по мере прокрутки
     if (!b.cover) {
       img.referrerPolicy = "no-referrer";
       img.onerror = () => el.replaceWith(coverEl({ ...b, cover: null, coverUrl: "" }, size));   // нет интернета — рисуем свою
