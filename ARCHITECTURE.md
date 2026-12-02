@@ -36,10 +36,10 @@
  │ scroller.js      — режим «лента»: прокрутка, главы подгружаются сверху и снизу
  │ settings.js      — настройки по умолчанию, проверка, настройки одной книги
  │ home-data.js     — читает data/home.json и data/catalog.json, проверяет формат (адрес — DATA_BASE)
- │ catalog.js       — книга дня, авторы, поиск по каталогу классики
- │ fantlab.js       — живой поиск и подробности произведения на api.fantlab.ru, чистка разметки
+ │ catalog.js       — книга дня, авторы, поиск по каталогу классики, сортировка списков окна «Все»
+ │ fantlab.js       — живой поиск, подробности произведения (авторы, цикл), похожие, книги цикла и автора на api.fantlab.ru
  │ wikisource.js    — скачивает книгу с Викитеки по главам и собирает fb2
- │ wish.js          — книга «хочу» без файла, «та же книга?» (название + автор), привязка файла
+ │ wish.js          — книга «хочу» без файла, «та же книга?» (название + автор), привязка файла, отметка «есть ли у меня»
  └─┬───────────────────────────────────┘
    │ читает и пишет
  ┌─▼──────────── ХРАНИЛИЩЕ ─────────────┐
@@ -66,6 +66,8 @@
 9. **Серии.** Разборщик достаёт серию из файла (fb2 `<sequence name number>`, epub `calibre:series` / `belongs-to-collection`) → поля книги `series`, `seriesNo`. Книги, добавленные раньше, один раз перечитываются в фоне (флаг `scanned`). Полка → `groupSeries` → карточки. «Всего в серии» задаётся вручную (иначе — по самому большому номеру на полке).
 
 10. **Главная.** Робот GitHub раз в день собирает `data/home.json` (новинки FantLab с описаниями и жанрами + лучшие книги каждого жанра со страницы FantLab «Подбор по жанрам» — поле `top`, без описаний, обложки берутся из прошлого файла + новости RSS) и коммитит в main. Каталог классики `data/catalog.json` собирается один раз скриптом. Вкладка «Главная» → `home-data.js` читает оба файла (без интернета — копию из `sw.js`) → `home.js` рисует разделы. Вкладка жанра = новинки жанра + его лучшие книги; в ряду до 15, в конце плитка «Все N» → окно `#allBooks` (слой `pushLayer("all")`, «назад» закрывает, карточка книги — поверх). Поиск: своя полка + новинки и лучшее + каталог сразу, FantLab — запросом через 0,35 с после ввода.
+10а. **Карточка FantLab вживую** (с 02.12.2026). Карточка → `fantlab.workDetails` (описание, жанры, авторы с номерами FantLab, цикл из `work_root_saga`) и `similarWorks` (`/work/{id}/similars`) — параллельно. Цикл: `cycleWorks` (`/work/{цикл}/extended` → `children` по порядку; вложенные циклы раскрываются, части сборников и отрывки пропускаются) → строка «Роман N из M · цикл „…“» (N считается среди книг того же вида). Автор: `authorWorks` (`/autor/{id}?biblio_blocks=true` → `works_blocks`, без статей и неопубликованного). У списков цикла и автора обложек нет — рисуются свои. Нажатие на цикл или автора закрывает карточку и открывает список в окне «Все». Окна «Все» ложатся стопкой (`allStack` в `home.js`, на каждое — свой `pushLayer("all")`), «назад» возвращает к предыдущему списку. Без сети (или FantLab не ответил) — ряд «Похожие», строка цикла и кнопки авторов просто не появляются.
+10б. **Отметки и сортировка.** `home.js` держит список полки (`listBooks`), `wish.shelfState` сравнивает книгу через `sameBook` и отдаёт `done` (статус «прочитано»), `want` (книга «хочу» без файла), `shelf` (файл на полке) → значок в углу обложки (`data-mark` на `.tile-btn`). После «Хочу прочитать» из карточки отметки обновляются сразу. Окно «Все»: `catalog.sortOptions` (какие сортировки имеют смысл: «По порядку» у цикла и подборок, «Популярные» — если есть `votes`, «Новые» — по году, «По названию»), `catalog.sortBooks`; «Скрыть прочитанные» — localStorage `chitalka.hideRead`.
 11. **Классика на полку.** Карточка → «Добавить на полку» → `wikisource.fetchBook` качает главы (по 3 сразу, Викитека ограничивает частоту) и собирает fb2 → `shelf.importFiles` — тот же путь, что у «+» (разбор, очистка, `addBook`).
 12. **«Хочу прочитать».** Карточка новинки → `wish.addWish` → запись в `books` с `wish: true`, без файла (обложка — адрес картинки FantLab). Полка показывает её с пометкой «нет файла». Любой добавленный позже файл с тем же названием и автором встаёт в эту запись (статус, серия, описание сохраняются).
 13. **«Поделиться».** Android шлёт файл POST-запросом на `./share` (`share_target` в manifest) → `sw.js` кладёт его во временную копию `chitalka-share` и открывает `./?share=1` → `share.js` забирает файл → `importFiles` → полка.
@@ -97,8 +99,8 @@
 - localStorage `chitalka.look.<id>`: настройки одной книги — только `{ font, size, lh, margin, align }`, если включено «Только для этой книги»
 - localStorage `chitalka.pos.<id>`: `{ ch, off, percent, at }` (старые записи с `frac` вместо `off` тоже понимаются)
 - `books` (с этапа 3): книга «хочу» — `wish: true`, `coverUrl`, `description`, `genres`, `year`, `publisher`, `source`, `sourceUrl`, `key`; записи в `files` нет.
-- localStorage `chitalka.tab` — последняя вкладка; `chitalka.homeGenre` — выбранный жанр новинок.
-- `data/home.json`: `{ updated, genres: [{id, name}], books: [{ id, workId, editionId, title, authors[], year, date, publisher, series, description, genres[], cover, url }], news: [{ title, source, date, url }] }`
+- localStorage `chitalka.tab` — последняя вкладка; `chitalka.homeGenre` — выбранный жанр новинок; `chitalka.hideRead` — «1», если в окне «Все» скрыты прочитанные.
+- `data/home.json`: `{ updated, genres: [{id, name}], books: [{ id, workId, editionId, title, authors[], year, date, publisher, series, description, genres[], cover, url }], news: [{ title, source, date, url }] }`; с 01.12.2026 ещё `top: [{ id, workId, title, authors[], year, type, votes, genres[], cover, url }]` — лучшие книги жанров (`votes` — число оценок FantLab, для «Популярных»)
 - `data/catalog.json`: `{ updated, books: [{ id, title, author, year, genre, page, chapters, description, size }], collections: [{ id, name, ids[] }] }`
 - Копии в `sw.js`: `chitalka-app-<версия>` — файлы приложения; `chitalka-data` — data/*.json (не стирается при обновлении); `chitalka-covers` — обложки FantLab (до 300); `chitalka-fonts` — шрифты.
 
@@ -120,7 +122,7 @@
 
 - `tools/ornaments.mjs` — рисует завитки и вписывает их в конец `css/style.css`.
 - `tools/make-icons.mjs` — рисует значок (книга со звездой на кремовой плитке) и делает PNG через Chrome без окна.
-- `tools/build-home.mjs` — робот главной: новинки FantLab + новости → `data/home.json`; запускает `.github/workflows/home.yml` в 06:00 МСК (и кнопкой в GitHub → Actions).
+- `tools/build-home.mjs` — робот главной: новинки FantLab + лучшие книги 12 жанров (массив `TABS`: `re` — метка FantLab, `grp` — группа классификатора, `wg` — номера на fantlab.ru/bygenre) + новости → `data/home.json`; запускает `.github/workflows/home.yml` в 06:00 МСК (и кнопкой в GitHub → Actions).
 - `tools/build-catalog.mjs` — каталог классики → `data/catalog.json`; `--cached` — пересобрать из уже скачанного, `--check` — проверить, что страницы на месте (полная сборка ≈ 30 мин).
 - `tools/make-test-books.mjs` — делает тестовые книги в `test/` (fb2 в windows-1251, fb2.zip, epub с «вредным» кодом для проверки очистки).
 - Сервер для проверки на компьютере — конфигурация `chitalka` в `C:КлодСвои проекты.claudelaunch.json` (порт 5521).

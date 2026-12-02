@@ -2,6 +2,7 @@
 // Только правила и данные, без кнопок. Запись лежит в том же ящике books, что и обычные книги,
 // но с полем wish: true и без записи в ящике files. Когда файл появится — привязываем его к этой записи.
 import { listBooks, updateBook } from "./storage.js";
+import { statusOf } from "./status.js";
 
 export const isWish = b => !!b?.wish;
 
@@ -22,6 +23,15 @@ export function sameBook(a, b) {
   if (!aa || !ba || aa === ba) return true;
   const sa = surnames(a.author), sb = surnames(b.author);
   return sa.some(s => sb.includes(s));
+}
+
+// отметка на обложке каталога: есть ли эта книга у меня. "done" — прочитано, "want" — в «Хочу прочитать»
+// (без файла), "shelf" — файл на полке, "" — нет. books — список полки (listBooks).
+export function shelfState(books, { title, author }) {
+  const b = books.find(x => sameBook(x, { title, author }));
+  if (!b) return "";
+  if (statusOf(b) === "done") return "done";
+  return isWish(b) ? "want" : "shelf";
 }
 
 // книга «хочу» на полке с тем же названием и автором (или null)

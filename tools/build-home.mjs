@@ -33,16 +33,25 @@ const NEWS_PER_SOURCE = 15;
 // Порядок проверки важен: «Технофэнтези» — это фэнтези, а не фантастика.
 // wg — номера жанров на странице FantLab «Подбор по жанрам» (fantlab.ru/bygenre): по ним
 // берём самые читаемые книги жанра. Несколько номеров — отдельные запросы, списки сливаются.
+// grp — группа классификатора FantLab, где искать метку: 1 «Жанры/поджанры» (по умолчанию),
+// 2 «Общие характеристики» («Приключенческое»), 5 «Возраст читателя» («Детская литература»).
+// Метки групп 2 и 5 смотрят только вкладки с этим grp — иначе «Юмористическое» и «Детективное»
+// переехали бы в «Юмор» и «Детективы».
 const TABS = [
   { id: 'fantasy',   name: 'Фэнтези',            re: /фэнтези/,  wg: [19] },
   { id: 'sf',        name: 'Фантастика',         re: /фантастик|киберпанк|космоопер|постапокалип|антиутоп|альтернативн/, wg: [1] },
+  { id: 'litrpg',    name: 'ЛитРПГ',             re: /литрпг|лит-рпг/, wg: [280] },
   { id: 'horror',    name: 'Мистика и ужасы',    re: /мистик|хоррор|ужас/, wg: [30, 31] },
   { id: 'detective', name: 'Детективы и триллеры', re: /детектив|триллер/, wg: [34, 225] },
+  { id: 'adventure', name: 'Приключения',        re: /приключен/, grp: 2, wg: [52] },
   { id: 'romance',   name: 'Любовный роман',     re: /любовн/,  wg: [36] },
+  { id: 'history',   name: 'Историческая проза', re: /историческ/, wg: [37] },   // раньше «Прозы»: иначе её заберёт слово «проза»
   { id: 'prose',     name: 'Проза',              re: /реализм|проза/, wg: [160] },
+  { id: 'kids',      name: 'Детям и подросткам', re: /детск|подрост/, grp: 5, wg: [107, 130] },
   { id: 'fairytale', name: 'Сказки',             re: /сказк|притч/, wg: [32] },
   { id: 'humor',     name: 'Юмор',               re: /юмор|сатир/, wg: [48] },
 ];
+const MAX_TABS = 12;      // вкладок на главной не больше
 
 // ---------- Источники новостей ----------
 // filter — оставить только записи про книги (у «Мира фантастики» много кино и игр).
@@ -122,7 +131,7 @@ function cleanText(s) {
 const oneLine = (s) => cleanText(s).replace(/\n+/g, ' ').trim();
 
 // ---------- Жанры ----------
-// Все метки из группы «Жанры/поджанры» (genre_group_id = 1), включая вложенные.
+// Метки из групп классификатора, нужных вкладкам (grp в TABS; обычно «Жанры/поджанры»), включая вложенные.
 // Сайт FantLab показывает классификатор только когда проголосовало несколько человек
 // (проверено 27.11.2026: при 5 голосах жанры на странице есть, при 4 и меньше — нет), а API
 // отдаёт и единичные голоса. Берём как на сайте — от MIN_VOTES проголосовавших.
@@ -130,17 +139,19 @@ const MIN_VOTES = 5;
 function genreLabels(work) {
   if ((work?.classificatory?.total_count || 0) < MIN_VOTES) return [];
   const groups = work?.classificatory?.genre_group || [];
-  const g1 = groups.find((g) => g.genre_group_id === 1);
-  const out = [];
-  const walk = (arr) => { for (const x of arr || []) { if (x.label) out.push(x.label); walk(x.genre); } };
-  walk(g1?.genre);
+  const out = [];   // [{ grp, label }]
+  for (const grp of new Set(TABS.map((t) => t.grp || 1))) {
+    const g = groups.find((x) => x.genre_group_id === grp);
+    const walk = (arr) => { for (const x of arr || []) { if (x.label) out.push({ grp, label: x.label }); walk(x.genre); } };
+    walk(g?.genre);
+  }
   return out;
 }
 function labelsToTabs(labels) {
   const ids = new Set();
-  for (const label of labels) {
+  for (const { grp, label } of labels) {
     const l = label.toLowerCase();
-    const tab = TABS.find((t) => t.re.test(l));
+    const tab = TABS.find((t) => (t.grp || 1) === grp && t.re.test(l));
     if (tab) ids.add(tab.id);
   }
   return TABS.filter((t) => ids.has(t.id)).map((t) => t.id); // в порядке вкладок
@@ -295,8 +306,8 @@ function buildGenres(books) {
   const count = {};
   for (const b of books) for (const g of b.genres) count[g] = (count[g] || 0) + 1;
   let tabs = TABS.filter((t) => count[t.id]);   // пустые не выводим
-  if (tabs.length > 8) {
-    const keep = new Set([...tabs].sort((a, b) => count[b.id] - count[a.id]).slice(0, 8).map((t) => t.id));
+  if (tabs.length > MAX_TABS) {
+    const keep = new Set([...tabs].sort((a, b) => count[b.id] - count[a.id]).slice(0, MAX_TABS).map((t) => t.id));
     tabs = tabs.filter((t) => keep.has(t.id));
   }
   return tabs.map((t) => ({ id: t.id, name: t.name }));

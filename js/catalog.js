@@ -55,3 +55,26 @@ export function readTime(size) {
   const h = Math.round(min / 60);
   return `≈ ${h} ч чтения`;
 }
+
+// сортировка списка книг для окна «Все»: "order" — как пришло (порядок цикла, подборки),
+// "popular" — по числу оценок FantLab, "new" — сначала новые по году, "title" — по алфавиту
+export function sortBooks(items, by) {
+  const list = items.map((it, i) => ({ it, i }));
+  const cmp = {
+    popular: (a, b) => (b.it.votes || 0) - (a.it.votes || 0),
+    new: (a, b) => (b.it.year || 0) - (a.it.year || 0),
+    title: (a, b) => norm(a.it.title).localeCompare(norm(b.it.title), "ru"),
+  }[by];
+  return list.sort((a, b) => (cmp ? cmp(a, b) : 0) || a.i - b.i).map(x => x.it);
+}
+
+// какие сортировки имеют смысл для этого списка (нет оценок — нет «Популярных», нет годов — нет «Новых»)
+export function sortOptions(items, { ordered = false } = {}) {
+  const opts = [];
+  if (ordered) opts.push({ id: "order", name: "По порядку" });
+  if (items.some(x => x.votes)) opts.push({ id: "popular", name: "Популярные" });
+  if (!ordered && !opts.length) opts.push({ id: "order", name: "Как в подборке" });
+  if (items.filter(x => x.year).length > 1) opts.push({ id: "new", name: "Новые" });
+  opts.push({ id: "title", name: "По названию" });
+  return opts;
+}

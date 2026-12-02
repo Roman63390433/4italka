@@ -40,6 +40,18 @@
 .all-grid .tile-btn{width:100%}
 .all-grid .tile-btn .cover{width:100%;height:auto;aspect-ratio:100/146}
 body.no-scroll{overflow:hidden}
+.all-sort{max-width:560px;margin:0 auto;padding:0 20px 10px}
+.all-empty{grid-column:1/-1;font-size:14px;padding:24px 0}
+
+/* отметка на обложке: книга уже у меня (в духе .tile.done::after): ✓ прочитано, закладка — «хочу», книжка — на полке */
+.tile-btn{position:relative}
+.t-mark{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--bar);color:var(--accent);
+  font-size:0;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.t-mark::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:center/contain no-repeat var(--m);mask:center/contain no-repeat var(--m)}
+[data-mark=done] .t-mark{background:var(--accent);color:var(--btn-ink);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+[data-mark=want] .t-mark{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M6 3h12v18l-6-4.6L6 21z'/%3E%3C/svg%3E")}
+[data-mark=shelf] .t-mark{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 4h4.5v16H4zM10 4h4.5v16H10zM16 5.2l3.7-1 2.9 15.4-3.7 1z'/%3E%3C/svg%3E")}
+[data-mark=done] .cover{opacity:.6}
 .coll-title{font-size:14px;font-weight:500;color:var(--muted);margin:0 20px 2px}
 
 /* книга дня */
@@ -97,6 +109,16 @@ body.no-scroll{overflow:hidden}
 .card-btns button:disabled{opacity:.6}
 .card-desc{margin-top:16px;font-size:15px;line-height:1.55}
 .card-desc p+p{margin-top:.7em}
+/* карточка: автор-кнопка, строка цикла, ряд «Похожие» */
+.card-author{color:inherit;font:inherit;padding:2px 0;text-decoration:underline;text-decoration-color:var(--track);text-underline-offset:3px}
+.card-author:active,.card-author[aria-busy=true]{color:var(--accent)}
+.card-cycle{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 14px;border-radius:var(--r);background:var(--surface);text-align:left;font-size:14px;transition:background .15s}
+.card-cycle:active{background:var(--surface2)}
+.cc-text{flex:1;min-width:0}
+.cc-go{color:var(--accent);font-size:18px;line-height:1;transition:transform .15s}
+.card-cycle:active .cc-go,.card-cycle[aria-busy=true] .cc-go{transform:translateX(4px)}
+.card-sub{font:var(--list-title);font-weight:600;margin-top:22px}
+.card-row{margin:4px -18px 0;padding-left:18px;padding-right:18px;scroll-padding:0 18px}
 .card-link{display:inline-block;margin-top:14px;padding:6px 0;color:var(--accent);font-size:14px}
 
 /* ===== Винтаж: розы, заголовок в две строки, «вклеенная» картинка ===== */

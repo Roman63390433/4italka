@@ -1,7 +1,7 @@
 // «Сторож» (Service Worker): хранит копию файлов приложения, чтобы читалка открывалась без интернета.
 // Файлы приложения берутся из сети, а копия нужна на случай, когда интернета нет.
 // При добавлении новых файлов впишите их в FILES и увеличьте VERSION.
-const VERSION = "v8";
+const VERSION = "v9";
 const APP = "chitalka-app-" + VERSION;
 const FONTS = "chitalka-fonts";
 const DATA = "chitalka-data";      // data/*.json главной — копия переживает обновление приложения

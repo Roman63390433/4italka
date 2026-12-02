@@ -1,9 +1,9 @@
 // Главная: поиск, книга дня, новинки по жанрам (FantLab), подборки и авторы классики (Викитека), новости,
 // карточка книги. Только интерфейс: данные — home-data.js, расчёты — catalog.js и fantlab.js.
 import { loadHome, loadCatalog } from "./home-data.js";
-import { bookOfDay, authorsOf, searchCatalog, collectionBooks, matchBooks, readTime } from "./catalog.js";
-import { searchWorks, workDetails } from "./fantlab.js";
-import { addWish, sameBook, litresUrl } from "./wish.js";
+import { bookOfDay, authorsOf, searchCatalog, collectionBooks, matchBooks, readTime, sortBooks, sortOptions } from "./catalog.js";
+import { searchWorks, workDetails, similarWorks, cycleWorks, authorWorks } from "./fantlab.js";
+import { addWish, sameBook, litresUrl, shelfState } from "./wish.js";
 import { showWish } from "./wish-ui.js";
 import { listBooks } from "./storage.js";
 import { openSheet, closeSheet, toast, pushLayer, back } from "./sheet.js";
@@ -16,6 +16,7 @@ const ROW_MAX = 15;          // в ряду столько книг, остал�
 let home = null, catalog = null, loaded = null;
 let genre = localStorage.getItem(GENRE_KEY) || "all";
 let newsOpen = false;
+let shelf = [];               // книги полки — для отметок «прочитано / хочу / на полке» на обложках
 let openBook = () => {}, showShelf = () => {};
 
 // маленький помощник: элемент с классом и текстом
@@ -42,6 +43,7 @@ export function initHome(opts) {
 export async function renderHome() {
   if (!loaded) loaded = Promise.all([loadHome(), loadCatalog()]).then(([a, b]) => { home = a; catalog = b; });
   await loaded;
+  shelf = await listBooks();
   renderDay();
   renderNew();
   renderClassic();
@@ -85,8 +87,11 @@ function renderNew() {
   }
   const list = genre === "all" ? home.books : genreBooks(genre);
   const name = genre === "all" ? "Новинки" : used.find(g => g.id === genre).name;
-  fillRow(row, list.map(b => ({ title: b.title, author: b.authors[0], cover: b.cover, tap: () => showFantlab(b) })), name);
+  fillRow(row, list.map(flItem), name);
 }
+
+// книга FantLab → плитка
+const flItem = b => ({ title: b.title, author: b.authors[0], cover: b.cover, votes: b.votes, year: b.year, tap: () => showFantlab(b) });
 
 // книги жанра: сначала новинки, потом самые читаемые на FantLab (без повторов)
 function genreBooks(id) {
@@ -94,9 +99,10 @@ function genreBooks(id) {
   return [...home.books, ...home.top].filter(b => b.genres.includes(id) && !seen.has(b.id) && seen.add(b.id));
 }
 
-// ряд вбок: первые ROW_MAX книг, в конце плитка-стрелка «Все N» → окно со всеми книгами раздела
-function fillRow(row, items, title) {
-  for (const it of items.slice(0, ROW_MAX)) row.appendChild(tile(it.title, it.author, it.cover, it.tap));
+// ряд вбок: первые ROW_MAX книг, в конце плитка-стрелка «Все N» → окно со всеми книгами раздела.
+// items: [{ title, author, cover, tap, votes?, year? }]; opts — для окна «Все» (ordered: есть свой порядок)
+function fillRow(row, items, title, opts = {}) {
+  for (const it of items.slice(0, ROW_MAX)) row.appendChild(tile(it));
   if (items.length <= ROW_MAX) return;
   const li = h("li");
   const btn = h("button", "tile-btn tile-more");
@@ -104,27 +110,63 @@ function fillRow(row, items, title) {
   box.append(h("span", "more-arrow", "→"), h("span", "more-n", `Все ${items.length}`));
   btn.appendChild(box);
   btn.setAttribute("aria-label", `${title}: все книги, ${items.length}`);
-  btn.onclick = () => showAll(title, items);
+  btn.onclick = () => showAll(title, items, opts);
   li.appendChild(btn);
   row.appendChild(li);
 }
 
 // ================= окно «Все книги раздела» =================
 // Отдельный слой поверх главной: «назад» (стрелка или системная кнопка) закрывает его,
-// карточка книги открывается поверх окна.
-function showAll(title, items) {
-  const box = $("allBooks"), grid = $("allGrid");
-  $("allTitle").textContent = title;
-  $("allCount").textContent = `${items.length} ${plural(items.length, "книга", "книги", "книг")}`;
-  grid.innerHTML = "";
-  for (const it of items) grid.appendChild(tile(it.title, it.author, it.cover, it.tap));
+// карточка книги открывается поверх окна. Из карточки можно открыть ещё список (цикл, автор) —
+// тогда списки ложатся стопкой, и «назад» возвращает к предыдущему.
+const allStack = [];
+const HIDE_KEY = "chitalka.hideRead";
+
+function showAll(title, items, { ordered = false, sub = "" } = {}) {
+  const options = sortOptions(items, { ordered });
+  allStack.push({ title, items, sub, options, sort: options[0].id });
+  renderAll(true);
+  const box = $("allBooks");
   box.hidden = false;
-  box.scrollTop = 0;
   document.body.classList.add("no-scroll");
-  if (!box._layer) {
-    box._layer = true;
-    pushLayer("all", () => { box.hidden = true; box._layer = false; document.body.classList.remove("no-scroll"); });
+  pushLayer("all", () => {
+    allStack.pop();
+    if (allStack.length) { renderAll(true); return; }
+    box.hidden = true;
+    document.body.classList.remove("no-scroll");
+  });
+}
+
+// нарисовать верхний список стопки: заголовок, чипы сортировки, «скрыть прочитанные», сетку
+function renderAll(top = false) {
+  const st = allStack.at(-1);
+  if (!st) return;
+  const box = $("allBooks"), grid = $("allGrid"), bar = $("allSort");
+  const hide = localStorage.getItem(HIDE_KEY) === "1";
+  const doneCount = st.items.filter(it => shelfState(shelf, it) === "done").length;
+  const shown = sortBooks(st.items, st.sort).filter(it => !(hide && shelfState(shelf, it) === "done"));
+  $("allTitle").textContent = st.title;
+  const count = `${st.items.length} ${plural(st.items.length, "книга", "книги", "книг")}`;
+  $("allCount").textContent = [st.sub, count, hide && doneCount ? `прочитанные скрыты (${doneCount})` : ""].filter(Boolean).join(" · ");
+
+  bar.innerHTML = "";
+  for (const o of st.options) {
+    const c = h("button", "fchip" + (o.id === st.sort ? " on" : ""), o.name);
+    c.setAttribute("aria-pressed", o.id === st.sort);
+    c.onclick = () => { st.sort = o.id; renderAll(true); };
+    bar.appendChild(c);
   }
+  if (doneCount) {
+    const t = h("button", "fchip fchip-toggle" + (hide ? " on" : ""), "Скрыть прочитанные");
+    t.setAttribute("aria-pressed", hide);
+    t.onclick = () => { localStorage.setItem(HIDE_KEY, hide ? "0" : "1"); renderAll(); };
+    bar.appendChild(t);
+  }
+
+  grid.innerHTML = "";
+  for (const it of shown) grid.appendChild(tile(it));
+  if (!shown.length) grid.appendChild(h("li", "all-empty muted", "Все книги этого списка прочитаны."));
+  if (top) box.scrollTop = 0;
 }
 
 function plural(n, one, few, many) {
@@ -132,14 +174,32 @@ function plural(n, one, few, many) {
   return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
 }
 
-// обложка + название + автор (для рядов, которые листаются вбок)
-function tile(title, author, coverUrl, onTap) {
+// обложка + название + автор (для рядов вбок и сетки «Все»); отметка в углу — если книга уже у меня
+const MARKS = { done: "Прочитано", want: "В «Хочу прочитать»", shelf: "На полке" };
+function tile(it) {
   const li = h("li");
   const btn = h("button", "tile-btn");
-  btn.append(coverEl({ title, author, coverUrl }, "big"), h("span", "t-title", title), h("span", "t-author", author || ""));
-  btn.onclick = onTap;
+  btn.append(coverEl({ title: it.title, author: it.author, coverUrl: it.cover }, "big"),
+    h("span", "t-title", it.title), h("span", "t-author", it.author || ""));
+  btn.onclick = it.tap;
+  btn._item = it;
+  setMark(btn);
   li.appendChild(btn);
   return li;
+}
+
+function setMark(btn) {
+  const it = btn._item, mk = shelfState(shelf, it);
+  btn.querySelector(".t-mark")?.remove();
+  btn.dataset.mark = mk;
+  btn.setAttribute("aria-label", [it.title, it.author, MARKS[mk]].filter(Boolean).join(", "));
+  if (mk) btn.querySelector(".cover").after(h("span", "t-mark", MARKS[mk]));
+}
+
+// полка поменялась (например, «Хочу прочитать» из карточки) — обновить отметки на всех обложках
+async function refreshMarks() {
+  shelf = await listBooks();
+  document.querySelectorAll(".tile-btn").forEach(b => b._item && setMark(b));
 }
 
 // ================= классика: подборки =================
@@ -152,7 +212,7 @@ function renderClassic() {
     const sec = h("section", "coll");
     sec.appendChild(h("h3", "coll-title", c.name));
     const row = h("ul", "hrow");
-    fillRow(row, collectionBooks(catalog, c).map(b => ({ title: b.title, author: b.author, cover: null, tap: () => showClassic(b) })), c.name);
+    fillRow(row, collectionBooks(catalog, c).map(b => ({ title: b.title, author: b.author, cover: null, year: b.year, tap: () => showClassic(b) })), c.name, { ordered: true });
     sec.appendChild(row);
     box.appendChild(sec);
   }
@@ -309,7 +369,7 @@ function resultList(items) {
 // уйти с главной: закрыть карточку и окно «Все», если оно открыто
 async function leaveHome() {
   await closeSheet();
-  if (!$("allBooks").hidden) await new Promise(r => { window.addEventListener("popstate", r, { once: true }); back(); });
+  while (!$("allBooks").hidden) await new Promise(r => { window.addEventListener("popstate", r, { once: true }); back(); });
 }
 
 async function openShelfBook(b) {
@@ -348,12 +408,17 @@ function cardLink(box, href, text) {
   box.appendChild(a);
 }
 
-// новинка или находка с FantLab: «Хочу прочитать», «Где взять»
+// новинка или находка с FantLab: «Хочу прочитать», «Где взять»; с интернетом — цикл, авторы, похожие
+let cardSeq = 0;
 async function showFantlab(b) {
+  const seq = ++cardSeq;
+  const alive = () => seq === cardSeq && $("bookSheet").classList.contains("open");
   const box = $("bookCard");
   box.innerHTML = "";
   const meta = [b.type, b.year, b.publisher].filter(Boolean).join(" · ");
   cardHead(box, { title: b.title, authors: b.authors, coverUrl: b.cover, meta });
+  const cycleBox = h("div");
+  box.appendChild(cycleBox);
   const gname = id => home?.genres.find(g => g.id === id)?.name;
   const genresBox = h("div");
   box.appendChild(genresBox);
@@ -364,12 +429,17 @@ async function showFantlab(b) {
   btns.append(want, where);
   box.appendChild(btns);
   const desc = cardDesc(box, b.description);
+  const simBox = h("div");
+  box.appendChild(simBox);
   if (b.url) cardLink(box, b.url, "Страница на FantLab");
   openSheet("bookSheet");
 
   const author = b.authors[0] || "";
   const onShelf = (await listBooks()).find(x => sameBook(x, { title: b.title, author }));
-  if (onShelf) { want.textContent = onShelf.wish ? "Уже в «Хочу прочитать»" : "Уже на полке"; want.disabled = true; }
+  if (onShelf) {
+    want.textContent = { done: "Прочитано", want: "Уже в «Хочу прочитать»" }[shelfState([onShelf], onShelf)] || "Уже на полке";
+    want.disabled = true;
+  }
 
   where.onclick = () => window.open(litresUrl({ title: b.title, author }), "_blank", "noopener");
   let details = null;
@@ -383,6 +453,7 @@ async function showFantlab(b) {
         coverUrl: details?.cover || b.cover, source: "fantlab", sourceUrl: b.url, key: b.id,
       });
       renderShelf();
+      refreshMarks();
       want.textContent = r?.existed ? "Уже на полке" : "На полке ✓";
       toast(r?.existed ? `«${b.title}» уже на полке` : `«${b.title}» — в «Хочу прочитать»`, 3200,
         { text: "Полка", fn: () => { leaveHome().then(showShelf); } });
@@ -392,21 +463,90 @@ async function showFantlab(b) {
     }
   };
 
-  // описания и жанров нет в результатах поиска — дозагружаем; не вышло — показываем без них
-  if (b.workId && (!b.description || !b.genres.length)) {
-    desc.appendChild(h("p", "muted", "Загружаю описание…"));
-    try {
-      details = await workDetails(b.workId);
-      if (!desc.isConnected) return;        // пока грузили, открыли другую карточку
-      const fresh = cardDesc(h("div"), b.description || details.description);
-      desc.replaceWith(fresh);
-      if (!b.genres.length) cardGenres(genresBox, details.genreLabels);
-      if (!b.cover && details.cover) box.querySelector(".card-head .cover")?.replaceWith(
-        coverEl({ title: b.title, author, coverUrl: details.cover }, "big"));
-    } catch {
-      desc.innerHTML = "";
-    }
+  // всё остальное — с FantLab вживую; без интернета карточка остаётся как есть
+  if (!b.workId || !navigator.onLine) return;
+  similarWorks(b.workId).then(list => { if (alive() && list.length) cardSimilar(simBox, b, list); }).catch(() => {});
+
+  // описание и жанры (в поиске их нет), авторы с номерами FantLab, цикл
+  const noDesc = !b.description;
+  if (noDesc) desc.appendChild(h("p", "muted", "Загружаю описание…"));
+  try {
+    details = await workDetails(b.workId);
+    if (!alive()) return;                  // пока грузили, открыли другую карточку
+    if (noDesc) desc.replaceWith(cardDesc(h("div"), details.description));
+    if (!b.genres.length) cardGenres(genresBox, details.genreLabels);
+    if (!b.cover && details.cover) box.querySelector(".card-head .cover")?.replaceWith(
+      coverEl({ title: b.title, author, coverUrl: details.cover }, "big"));
+    if (details.authors.length) cardAuthors(box, details.authors);
+    if (details.cycle) cardCycle(cycleBox, b, details.cycle, alive);
+  } catch {
+    if (noDesc && desc.isConnected) desc.innerHTML = "";
   }
+}
+
+// авторы в шапке карточки — кнопки: нажатие открывает книги автора в окне «Все»
+function cardAuthors(box, authors) {
+  const line = box.querySelector(".card-head .b-author");
+  if (!line) return;
+  line.innerHTML = "";
+  authors.forEach((a, i) => {
+    if (i) line.append(", ");
+    const btn = h("button", "card-author", a.name);
+    btn.setAttribute("aria-label", `Книги автора: ${a.name}`);
+    btn.onclick = () => openList(btn, () => authorWorks(a.id), r => [r.name || a.name, { sub: "книги автора" }]);
+    line.appendChild(btn);
+  });
+}
+
+// строка «Роман 2 из 7 · цикл „…“» — сразу название, номер дописывается, когда придёт состав цикла
+async function cardCycle(boxEl, b, cycle, alive) {
+  const btn = h("button", "card-cycle");
+  const label = h("span", "cc-text", `${cap(cycle.kind)} «${cycle.name}»`);
+  btn.append(label, h("span", "cc-go", "→"));
+  btn.setAttribute("aria-label", `${cap(cycle.kind)} «${cycle.name}»: все книги`);
+  boxEl.appendChild(btn);
+  let loaded = null;
+  const load = () => (loaded ||= cycleWorks(cycle.id));
+  btn.onclick = () => openList(btn, load, r => [r.name || cycle.name, { ordered: true, sub: cycle.kind }]);
+  try {
+    const r = await load();
+    if (!alive()) return;
+    const me = r.books.find(x => x.workId === b.workId);
+    if (!me) return;
+    const same = r.books.filter(x => x.kind === me.kind);
+    const kindName = me.type || "Книга";
+    label.textContent = same.length > 1
+      ? `${kindName} ${same.indexOf(me) + 1} из ${same.length} · ${cycle.kind} «${cycle.name}»`
+      : `${cap(cycle.kind)} «${cycle.name}»`;
+  } catch { /* номер не узнали — остаётся просто название цикла */ }
+}
+
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+// загрузить список с FantLab и открыть его в окне «Все» (карточка закрывается, «назад» вернёт к прошлому)
+async function openList(btn, load, head) {
+  if (btn.getAttribute("aria-busy") === "true") return;
+  if (!navigator.onLine) { toast("Нет интернета"); return; }
+  btn.setAttribute("aria-busy", "true");
+  try {
+    const r = await load();
+    if (!r.books.length) { toast("На FantLab здесь нет книг"); return; }
+    const [title, opts] = head(r);
+    await closeSheet();
+    showAll(title, r.books.map(flItem), opts);
+  } catch {
+    toast("FantLab не ответил. Попробуйте позже.");
+  } finally {
+    btn.removeAttribute("aria-busy");
+  }
+}
+
+// ряд «Похожие» (их подбирает FantLab)
+function cardSimilar(boxEl, b, list) {
+  boxEl.appendChild(h("h3", "card-sub", "Похожие"));
+  const row = h("ul", "hrow card-row");
+  fillRow(row, list.map(flItem), `Похожие на «${b.title}»`);
+  boxEl.appendChild(row);
 }
 
 // книга классики: «Добавить на полку» (скачать с Викитеки)

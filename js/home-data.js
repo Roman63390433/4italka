@@ -22,6 +22,7 @@ const flBook = b => ({
   year: b.year || null, date: str(b.date), publisher: str(b.publisher), series: str(b.series),
   description: str(b.description), genres: arr(b.genres).map(str),
   cover: str(b.cover) || null, url: str(b.url), type: str(b.type),
+  votes: +b.votes || 0,           // число оценок на FantLab — для сортировки «Популярные»
 });
 
 // home.json → { updated, genres, books (новинки), top (лучшее по жанрам), news } или null, если файла нет и в кеше
