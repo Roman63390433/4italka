@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:45:11.237Z",
+ "updated": "2026-12-30T10:33:16.460Z",
  "genres": [
   {
    "id": "fantasy",
@@ -51,6 +51,57 @@
   }
  ],
  "books": [
+  {
+   "id": "fl-e527213",
+   "workId": null,
+   "editionId": 527213,
+   "title": "Руквуд",
+   "authors": [
+    "Уильям Гаррисон Эйнсворт"
+   ],
+   "year": 2027,
+   "date": "декабрь 2026",
+   "publisher": "РИПОЛ Классик",
+   "series": "Темная классика",
+   "description": "Внецикловый роман.\nВнутренние иллюстрации Дж. Крукшенка.",
+   "genres": [],
+   "cover": "https://fantlab.ru/images/editions/big/527213?r=1798572748",
+   "url": "https://fantlab.ru/edition527213"
+  },
+  {
+   "id": "fl-w2517468",
+   "workId": 2517468,
+   "editionId": 527206,
+   "title": "Последний вампир",
+   "authors": [
+    "Мамору Осии"
+   ],
+   "year": 2026,
+   "date": "декабрь 2026",
+   "publisher": "Родина",
+   "series": "Иямису. Японский триллер",
+   "description": "Токио, 1969 год. Старшеклассник Рэй случайно становится свидетелем жуткой сцены: девушка с японским мечом стоит над растерзанным телом. Вскоре вокруг него начинают исчезать активисты, а полицейский детектив Готода предлагает странный союз. Рэю предстоит столкнуться с вампирами, политическими интригами и собственным страхом – и понять, кем на самом деле была загадочная Сая. Мрачный роман Мамору Осии о взрослении, насилии и памяти.",
+   "genres": [],
+   "cover": "https://fantlab.ru/images/editions/big/527206?r=1798569997",
+   "url": "https://fantlab.ru/work2517468"
+  },
+  {
+   "id": "fl-w2416717",
+   "workId": 2416717,
+   "editionId": 508692,
+   "title": "Аленький цветочек",
+   "authors": [
+    "Юрий Кушнир"
+   ],
+   "year": 2027,
+   "date": "декабрь 2026",
+   "publisher": "Альпака",
+   "series": "Классика в комиксах",
+   "description": "«Аленький цветочек» — знаменитая сказка Сергея Тимофеевича Аксакова. Изданная как приложение к автобиографии писателя, впоследствии она стала самостоятельным произведением, с многочисленными переизданиями, а также театральными постановками и киноэкранизациями. Богатый русский купец, собираясь по торговым делам за море, обещает каждой из трех дочерей по гостинцу. Подарок для любимой младшей окажется роковым и изменит жизнь отца и дочери навсегда. Трогательная история о силе любви и самопожертвовании обретает новую форму графического романа, благодаря уникальной технике Юрия Кушнира.",
+   "genres": [],
+   "cover": "https://fantlab.ru/images/editions/big/508692?r=1783499400",
+   "url": "https://fantlab.ru/work2416717"
+  },
   {
    "id": "fl-w2495332",
    "workId": 2495332,
@@ -641,57 +692,6 @@
    "url": "https://fantlab.ru/edition526637"
   },
   {
-   "id": "fl-w2302788",
-   "workId": 2302788,
-   "editionId": 505401,
-   "title": "Руководство Темного Лорда по свиданиям (и другим преступлениям)",
-   "authors": [
-    "Тиффани Хант"
-   ],
-   "year": 2027,
-   "date": "декабрь 2026",
-   "publisher": "Эксмо, Inspiria",
-   "series": "Ромэнтези. Ассистенты злодеев",
-   "description": "Шаг первый: похитить девушку, желательно симпатичную.\nШаг второй: заставить ее выйти за тебя замуж.\nШаг третий: не влюбляться!\nКогда Темный владыка Казимир Блэкроуз похищает леди Арабеллу, чтобы силой жениться на ней, он ожидает покорную и дрожащую от страха невесту, но вместо этого получает разъяренную женщину с собственными требованиями, которая держит нож у его шеи.\nДа, для достижения абсолютной власти ему необходима кровь ее рода, но Арабелла не собирается облегчать ему задачу.\nВсю жизнь она была заточена в башне своего отца и с ней обращались как с вещью. Похищение самым печально известным злодеем королевства для нее — всего лишь очередной вторник. Если уж ей и придется стать женой этого невыносимого (и невыносимо привлекательного) Темного Лорда, то на своих условиях: свобода передвижения по крепости, никаких вольностей с его стороны и прозрачность его планов.\nНо когда эти планы начинают рушится один за другим, Казимир сталкивается с самым страшным испытанием в своей жизни: ему приходится ухаживать за собственной женой. Магические тренировки, игра в гольф глазными яблоками врагов, романтические ужины с афродизиаками, которые неизменно заканчиваются катастрофой — все его попытки злодейского обольщения терпят сокрушительное поражение.\nПока Казимир и Арабелла пытаются выжить среди магических катастроф, ревнивых бывших и бесконечных неприятностей, они понимают, что есть кое-что более пугающее, чем война или могущественное колдовство: кажется, они действительно начинают влюбляться друг в друга",
-   "genres": [],
-   "cover": "https://fantlab.ru/images/editions/big/505401?r=1787913563",
-   "url": "https://fantlab.ru/work2302788"
-  },
-  {
-   "id": "fl-e513414",
-   "workId": null,
-   "editionId": 513414,
-   "title": "Ворон",
-   "authors": [
-    "Эдгар Аллан По"
-   ],
-   "year": 2026,
-   "date": "декабрь 2026",
-   "publisher": "Манн, Иванов и Фербер",
-   "series": "Вечные истории",
-   "description": "Избранные произведения.\nИллюстрация на обложке О. Павленко.",
-   "genres": [],
-   "cover": "https://fantlab.ru/images/editions/big/513414?r=1797881799",
-   "url": "https://fantlab.ru/edition513414"
-  },
-  {
-   "id": "fl-w2393053",
-   "workId": 2393053,
-   "editionId": 520373,
-   "title": "Расставание по согласию 2",
-   "authors": [
-    "Цзюлу Фэйсян"
-   ],
-   "year": 2026,
-   "date": "декабрь 2026",
-   "publisher": "АСТ: Mainstream",
-   "series": "Хиты Китая. Фэнтези",
-   "description": "Фу Цзюся была готова поставить точку. Пятьсот лет молчания, развод, разрезанная красная нить — что еще нужно, чтобы понять: их брак с Се Чжо обречен? Но путешествие в прошлое открывает правду: все это время он молча защищал ее — от тьмы, от боли, от самого себя. А когда зло, которое он так долго сдерживал ценой собственной жизни, возвращается и Куньлунь оказывается на краю гибели, у небожителей остается последний шанс — вновь отправить душу Фу Цзюся в прошлое, чтобы остановить саму себя и изменить судьбу Се Чжо.\nВот только сила времени слишком велика... Вместо нужного дня она попадает в детство Се Чжо. Теперь Фу Цзюся учится любить его заново — не мужа, а одинокого мальчика, который еще не знает, что однажды встретит девушку, способную пройти ради него через тысячи лет. Но можно ли изменить прошлое? И можно ли спасти того, кого уже однажды потеряла?",
-   "genres": [],
-   "cover": "https://fantlab.ru/images/editions/big/520373?r=1794301528",
-   "url": "https://fantlab.ru/work2393053"
-  },
-  {
    "id": "fl-w83486",
    "workId": 83486,
    "editionId": 526418,
@@ -884,47 +884,6 @@
    ],
    "cover": "https://fantlab.ru/images/editions/big/519368?r=1796290459",
    "url": "https://fantlab.ru/work1728119"
-  },
-  {
-   "id": "fl-w181467",
-   "workId": 181467,
-   "editionId": 517564,
-   "title": "Черные Холмы",
-   "authors": [
-    "Дэн Симмонс"
-   ],
-   "year": 2026,
-   "date": "декабрь 2026",
-   "publisher": "АСТ, Neoclassic",
-   "series": "Эксклюзивная классика",
-   "description": "В 1876 году во время знаменитой битвы на реке Литтл-Бигхорн в индейского мальчика из племени Лакотов Паха Сапа вселился дух только что погибшего легендарного генерала Кастера. Благодаря своей новой способности Паха Сапа теперь способен слышать не только голос и воспоминания собственно Кастера, но и окунуться в воспоминания любого другого человека к которому только прикоснётся.\nИ вот перед нами вся жизнь Паха Сапа, начиная с эпизода \"вселения\" в 1876 году и аж по 1936 год. Жизнь, богатая на приключения, события и встречи. Всемирная Выставка в Чикаго 1893, постройка знаменитого Бруклинского Моста, Гора Рашмор, а также богатая культура и мифология коренных индейцев - перед нами вся американская история, показанная глазами как обычных людей, так и неординарных личностей...",
-   "genres": [
-    "horror",
-    "history"
-   ],
-   "cover": "https://fantlab.ru/images/editions/big/517564?r=1790942649",
-   "url": "https://fantlab.ru/work181467"
-  },
-  {
-   "id": "fl-w13713",
-   "workId": 13713,
-   "editionId": 524419,
-   "title": "Террор",
-   "authors": [
-    "Дэн Симмонс"
-   ],
-   "year": 2026,
-   "date": "декабрь 2026",
-   "publisher": "АСТ, Neoclassic",
-   "series": "Эксклюзивная классика",
-   "description": "В середине 19-го века два корабля из службы географических исследований отправляются в Арктику, с целью найти Северо-Западный морской проход.\nПройдя достаточно далеко на север, оба судна оказываются со всех сторон затертыми паковыми льдами. Судьба всех членов экспедиции теперь в опасности, ведь кроме нехватки угля, испорченных продуктов и постоянного холода, появилась еще одна угроза – некое чудовище, которое постепенно убивает одного человека за другим.",
-   "genres": [
-    "horror",
-    "adventure",
-    "history"
-   ],
-   "cover": "https://fantlab.ru/images/editions/big/524419?r=1796232418",
-   "url": "https://fantlab.ru/work13713"
   }
  ],
  "top": [
@@ -974,7 +933,7 @@
    ],
    "year": 1998,
    "type": "Роман",
-   "votes": 11886,
+   "votes": 11887,
    "genres": [
     "fantasy",
     "adventure"
@@ -1010,7 +969,7 @@
    ],
    "year": 1996,
    "type": "Роман",
-   "votes": 11222,
+   "votes": 11223,
    "genres": [
     "fantasy",
     "adventure"
@@ -1064,7 +1023,7 @@
    ],
    "year": 2000,
    "type": "Роман",
-   "votes": 10107,
+   "votes": 10108,
    "genres": [
     "fantasy",
     "adventure"
@@ -1100,7 +1059,7 @@
    ],
    "year": 1998,
    "type": "Роман",
-   "votes": 9325,
+   "votes": 9326,
    "genres": [
     "fantasy",
     "adventure"
@@ -1172,7 +1131,7 @@
    ],
    "year": 2000,
    "type": "Роман",
-   "votes": 9078,
+   "votes": 9079,
    "genres": [
     "fantasy",
     "adventure"
@@ -1190,7 +1149,7 @@
    ],
    "year": 2003,
    "type": "Роман",
-   "votes": 8984,
+   "votes": 8985,
    "genres": [
     "fantasy",
     "adventure"
@@ -1334,7 +1293,7 @@
    ],
    "year": 2005,
    "type": "Роман",
-   "votes": 7837,
+   "votes": 7838,
    "genres": [
     "fantasy",
     "adventure"
@@ -1442,7 +1401,7 @@
    ],
    "year": 2005,
    "type": "Роман",
-   "votes": 7162,
+   "votes": 7163,
    "genres": [
     "fantasy",
     "adventure"
@@ -1460,7 +1419,7 @@
    ],
    "year": 2007,
    "type": "Роман",
-   "votes": 7073,
+   "votes": 7074,
    "genres": [
     "fantasy",
     "adventure"
@@ -1478,7 +1437,7 @@
    ],
    "year": 2002,
    "type": "Роман",
-   "votes": 6993,
+   "votes": 6994,
    "genres": [
     "fantasy",
     "adventure"
@@ -1566,7 +1525,7 @@
    ],
    "year": 2011,
    "type": "Роман",
-   "votes": 6327,
+   "votes": 6328,
    "genres": [
     "fantasy"
    ],
@@ -1651,7 +1610,7 @@
    ],
    "year": null,
    "type": "Роман-эпопея",
-   "votes": 6124,
+   "votes": 6125,
    "genres": [
     "fantasy"
    ],
@@ -1872,7 +1831,7 @@
    ],
    "year": 1993,
    "type": "Роман",
-   "votes": 3218,
+   "votes": 3220,
    "genres": [
     "fantasy",
     "humor"
@@ -2112,7 +2071,7 @@
    ],
    "year": 1976,
    "type": "Повесть",
-   "votes": 481,
+   "votes": 482,
    "genres": [
     "fantasy"
    ],
@@ -2286,7 +2245,7 @@
    ],
    "year": 1961,
    "type": "Роман",
-   "votes": 9126,
+   "votes": 9127,
    "genres": [
     "sf"
    ],
@@ -2338,7 +2297,7 @@
    ],
    "year": 1966,
    "type": "Роман",
-   "votes": 8135,
+   "votes": 8137,
    "genres": [
     "sf"
    ],
@@ -2355,7 +2314,7 @@
    ],
    "year": 1969,
    "type": "Повесть",
-   "votes": 8097,
+   "votes": 8099,
    "genres": [
     "sf",
     "adventure"
@@ -2427,7 +2386,7 @@
    ],
    "year": 2002,
    "type": "Роман",
-   "votes": 7106,
+   "votes": 7107,
    "genres": [
     "sf",
     "adventure"
@@ -2568,7 +2527,7 @@
    ],
    "year": 1980,
    "type": "Повесть",
-   "votes": 6249,
+   "votes": 6250,
    "genres": [
     "sf"
    ],
@@ -2585,7 +2544,7 @@
    ],
    "year": 1988,
    "type": "Роман",
-   "votes": 6103,
+   "votes": 6104,
    "genres": [
     "sf"
    ],
@@ -2670,7 +2629,7 @@
    ],
    "year": 1959,
    "type": "Рассказ",
-   "votes": 5804,
+   "votes": 5805,
    "genres": [
     "sf"
    ],
@@ -2773,7 +2732,7 @@
    ],
    "year": 2006,
    "type": "Роман",
-   "votes": 5663,
+   "votes": 5665,
    "genres": [
     "sf"
    ],
@@ -2892,7 +2851,7 @@
    ],
    "year": 1985,
    "type": "Повесть",
-   "votes": 5149,
+   "votes": 5150,
    "genres": [
     "sf"
    ],
@@ -2943,7 +2902,7 @@
    ],
    "year": 2014,
    "type": "Роман",
-   "votes": 5105,
+   "votes": 5106,
    "genres": [
     "sf"
    ],
@@ -3029,7 +2988,7 @@
    ],
    "year": null,
    "type": "Роман-эпопея",
-   "votes": 3761,
+   "votes": 3762,
    "genres": [
     "sf"
    ],
@@ -3097,7 +3056,7 @@
    ],
    "year": 1978,
    "type": "Повесть",
-   "votes": 2603,
+   "votes": 2604,
    "genres": [
     "sf",
     "kids"
@@ -4308,7 +4267,7 @@
    ],
    "year": 1974,
    "type": "Роман",
-   "votes": 4005,
+   "votes": 4006,
    "genres": [
     "horror"
    ],
@@ -4410,7 +4369,7 @@
    ],
    "year": 1897,
    "type": "Роман",
-   "votes": 3347,
+   "votes": 3348,
    "genres": [
     "horror"
    ],
@@ -4478,7 +4437,7 @@
    ],
    "year": 1835,
    "type": "Повесть",
-   "votes": 3113,
+   "votes": 3114,
    "genres": [
     "horror"
    ],
@@ -4495,7 +4454,7 @@
    ],
    "year": 1936,
    "type": "Роман",
-   "votes": 2953,
+   "votes": 2955,
    "genres": [
     "horror"
    ],
@@ -4512,7 +4471,7 @@
    ],
    "year": 1832,
    "type": "Повесть",
-   "votes": 2912,
+   "votes": 2913,
    "genres": [
     "horror",
     "humor"
@@ -4789,7 +4748,7 @@
    ],
    "year": 1886,
    "type": "Повесть",
-   "votes": 2037,
+   "votes": 2038,
    "genres": [
     "horror"
    ],
@@ -4978,7 +4937,7 @@
    ],
    "year": 1931,
    "type": "Повесть",
-   "votes": 1793,
+   "votes": 1794,
    "genres": [
     "horror"
    ],
@@ -5323,7 +5282,7 @@
    ],
    "year": 1921,
    "type": "Рассказ",
-   "votes": 1546,
+   "votes": 1547,
    "genres": [
     "horror"
    ],
@@ -5442,7 +5401,7 @@
    ],
    "year": 2004,
    "type": "Роман",
-   "votes": 1485,
+   "votes": 1486,
    "genres": [
     "horror"
    ],
@@ -5647,7 +5606,7 @@
    ],
    "year": 1925,
    "type": "Рассказ",
-   "votes": 1365,
+   "votes": 1366,
    "genres": [
     "horror"
    ],
@@ -5664,7 +5623,7 @@
    ],
    "year": 1924,
    "type": "Рассказ",
-   "votes": 1360,
+   "votes": 1361,
    "genres": [
     "horror"
    ],
@@ -5749,7 +5708,7 @@
    ],
    "year": 1835,
    "type": "Повесть",
-   "votes": 1140,
+   "votes": 1141,
    "genres": [
     "horror"
    ],
@@ -5886,7 +5845,7 @@
    ],
    "year": 1947,
    "type": "Рассказ",
-   "votes": 752,
+   "votes": 753,
    "genres": [
     "horror"
    ],
@@ -5989,7 +5948,7 @@
    ],
    "year": 2004,
    "type": "Роман",
-   "votes": 3710,
+   "votes": 3711,
    "genres": [
     "detective"
    ],
@@ -6057,7 +6016,7 @@
    ],
    "year": 1979,
    "type": "Роман",
-   "votes": 3396,
+   "votes": 3397,
    "genres": [
     "detective"
    ],
@@ -6229,7 +6188,7 @@
    ],
    "year": 1953,
    "type": "Роман",
-   "votes": 2802,
+   "votes": 2803,
    "genres": [
     "detective"
    ],
@@ -7267,6 +7226,24 @@
    "url": "https://fantlab.ru/work213905"
   },
   {
+   "id": "fl-w180611",
+   "workId": 180611,
+   "editionId": null,
+   "title": "Ребекка",
+   "authors": [
+    "Дафна Дю Морье"
+   ],
+   "year": 1938,
+   "type": "Роман",
+   "votes": 779,
+   "genres": [
+    "detective",
+    "romance"
+   ],
+   "cover": "https://fantlab.ru/images/editions/big/40302",
+   "url": "https://fantlab.ru/work180611"
+  },
+  {
    "id": "fl-w518877",
    "workId": 518877,
    "editionId": null,
@@ -7282,24 +7259,6 @@
    ],
    "cover": "https://fantlab.ru/images/editions/big/174126",
    "url": "https://fantlab.ru/work518877"
-  },
-  {
-   "id": "fl-w180611",
-   "workId": 180611,
-   "editionId": null,
-   "title": "Ребекка",
-   "authors": [
-    "Дафна Дю Морье"
-   ],
-   "year": 1938,
-   "type": "Роман",
-   "votes": 778,
-   "genres": [
-    "detective",
-    "romance"
-   ],
-   "cover": "https://fantlab.ru/images/editions/big/40302",
-   "url": "https://fantlab.ru/work180611"
   },
   {
    "id": "fl-w51341",
@@ -7642,7 +7601,7 @@
    ],
    "year": 1846,
    "type": "Роман",
-   "votes": 2188,
+   "votes": 2189,
    "genres": [
     "adventure",
     "prose"
@@ -8652,7 +8611,7 @@
    ],
    "year": 1842,
    "type": "Повесть",
-   "votes": 2804,
+   "votes": 2805,
    "genres": [
     "history"
    ],
@@ -8720,7 +8679,7 @@
    ],
    "year": 1844,
    "type": "Роман",
-   "votes": 2120,
+   "votes": 2121,
    "genres": [
     "history"
    ],
@@ -8891,7 +8850,7 @@
    ],
    "year": 2003,
    "type": "Роман",
-   "votes": 1507,
+   "votes": 1508,
    "genres": [
     "history"
    ],
@@ -9027,7 +8986,7 @@
    ],
    "year": 1845,
    "type": "Роман",
-   "votes": 1194,
+   "votes": 1195,
    "genres": [
     "history"
    ],
@@ -9129,7 +9088,7 @@
    ],
    "year": 1850,
    "type": "Роман",
-   "votes": 992,
+   "votes": 993,
    "genres": [
     "history"
    ],
@@ -9231,7 +9190,7 @@
    ],
    "year": 2009,
    "type": "Роман",
-   "votes": 906,
+   "votes": 907,
    "genres": [
     "history"
    ],
@@ -9316,7 +9275,7 @@
    ],
    "year": 1845,
    "type": "Роман",
-   "votes": 845,
+   "votes": 846,
    "genres": [
     "history"
    ],
@@ -9401,7 +9360,7 @@
    ],
    "year": 1975,
    "type": "Роман",
-   "votes": 752,
+   "votes": 753,
    "genres": [
     "history"
    ],
@@ -9435,7 +9394,7 @@
    ],
    "year": 1846,
    "type": "Роман",
-   "votes": 725,
+   "votes": 726,
    "genres": [
     "history"
    ],
@@ -9725,7 +9684,7 @@
    ],
    "year": 1867,
    "type": "Роман",
-   "votes": 4925,
+   "votes": 4926,
    "genres": [
     "prose"
    ],
@@ -9742,7 +9701,7 @@
    ],
    "year": 1957,
    "type": "Роман",
-   "votes": 4716,
+   "votes": 4717,
    "genres": [
     "prose"
    ],
@@ -9794,7 +9753,7 @@
    ],
    "year": 1866,
    "type": "Роман",
-   "votes": 3142,
+   "votes": 3143,
    "genres": [
     "prose"
    ],
@@ -9862,7 +9821,7 @@
    ],
    "year": 1969,
    "type": "Роман",
-   "votes": 2649,
+   "votes": 2650,
    "genres": [
     "prose"
    ],
@@ -9930,7 +9889,7 @@
    ],
    "year": 1951,
    "type": "Роман",
-   "votes": 2487,
+   "votes": 2488,
    "genres": [
     "prose"
    ],
@@ -10049,7 +10008,7 @@
    ],
    "year": 1842,
    "type": "Повесть",
-   "votes": 2082,
+   "votes": 2083,
    "genres": [
     "prose"
    ],
@@ -10100,7 +10059,7 @@
    ],
    "year": 1869,
    "type": "Роман",
-   "votes": 1985,
+   "votes": 1986,
    "genres": [
     "prose"
    ],
@@ -10151,7 +10110,7 @@
    ],
    "year": 1936,
    "type": "Роман",
-   "votes": 1896,
+   "votes": 1897,
    "genres": [
     "prose"
    ],
@@ -10168,7 +10127,7 @@
    ],
    "year": 1928,
    "type": "Роман",
-   "votes": 1874,
+   "votes": 1876,
    "genres": [
     "prose"
    ],
@@ -10202,7 +10161,7 @@
    ],
    "year": 2003,
    "type": "Роман",
-   "votes": 1780,
+   "votes": 1781,
    "genres": [
     "prose"
    ],
@@ -10304,7 +10263,7 @@
    ],
    "year": 1880,
    "type": "Роман",
-   "votes": 1678,
+   "votes": 1679,
    "genres": [
     "prose"
    ],
@@ -10389,7 +10348,7 @@
    ],
    "year": 1834,
    "type": "Повесть",
-   "votes": 1582,
+   "votes": 1583,
    "genres": [
     "prose"
    ],
@@ -10423,7 +10382,7 @@
    ],
    "year": 1952,
    "type": "Повесть",
-   "votes": 1487,
+   "votes": 1488,
    "genres": [
     "prose"
    ],
@@ -10491,7 +10450,7 @@
    ],
    "year": 1905,
    "type": "Рассказ",
-   "votes": 1108,
+   "votes": 1109,
    "genres": [
     "prose"
    ],
@@ -10562,7 +10521,7 @@
    ],
    "year": 1969,
    "type": "Повесть",
-   "votes": 855,
+   "votes": 856,
    "genres": [
     "prose"
    ],
@@ -12370,7 +12329,7 @@
    ],
    "year": 1943,
    "type": "Повесть",
-   "votes": 2827,
+   "votes": 2828,
    "genres": [
     "fairytale"
    ],
@@ -13222,7 +13181,7 @@
    ],
    "year": 1991,
    "type": "Роман",
-   "votes": 2675,
+   "votes": 2676,
    "genres": [
     "humor"
    ],
@@ -13256,7 +13215,7 @@
    ],
    "year": 1996,
    "type": "Роман",
-   "votes": 2533,
+   "votes": 2534,
    "genres": [
     "humor"
    ],
@@ -13385,6 +13344,126 @@
  ],
  "news": [
   {
+   "title": "В легендарной серии ЖЗЛ вышла первая биография создателя оливье",
+   "source": "Год литературы",
+   "date": "2026-12-30T09:32:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/30/v-legendarnoj-serii-zhzl-vyshla-pervaia-biografiia-sozdatelia-olive"
+  },
+  {
+   "title": "«Литература продолжается, несмотря ни на что». Российские писатели и критики – об итогах 2026 года и планах. Часть 1.",
+   "source": "Год литературы",
+   "date": "2026-12-30T09:06:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/29/literatura-prodolzhaetsia-nesmotria-ni-na-chto-rossijskie-pisateli-i-kritiki-ob-itogah-2026-goda-i-planah-chast-1"
+  },
+  {
+   "title": "Керри Махер",
+   "source": "FantLab",
+   "date": "2026-12-30T07:00:00.000Z",
+   "url": "https://fantlab.ru/news7687"
+  },
+  {
+   "title": "«В любви закона нет, о смерти нет науки…» К 120-летию Лидии Червинской",
+   "source": "Год литературы",
+   "date": "2026-12-30T05:57:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/30/v-liubvi-zakona-net-o-smerti-net-nauki-k-120-letiiu-lidii-chervinskoj"
+  },
+  {
+   "title": "Трейлеры и премьеры: какие экранизации ждем в 2027 году",
+   "source": "Год литературы",
+   "date": "2026-12-30T03:11:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/30/trejlery-i-premery-kakie-ekranizacii-zhdem-v-2027-godu"
+  },
+  {
+   "title": "Искусство звукописи в эпоху резонанса",
+   "source": "Литературная Россия",
+   "date": "2026-12-30T03:00:12.000Z",
+   "url": "https://litrossia.ru/item/iskusstvo-zvukopisi-v-epohu-rezonansa/?utm_source=rss&utm_medium=rss&utm_campaign=iskusstvo-zvukopisi-v-epohu-rezonansa"
+  },
+  {
+   "title": "Урок года",
+   "source": "Год литературы",
+   "date": "2026-12-30T02:10:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/28/urok-goda"
+  },
+  {
+   "title": "Через 116 лет челябинский фотограф прошёл путь Прокудина-Горского",
+   "source": "Литературная Россия",
+   "date": "2026-12-30T02:00:29.000Z",
+   "url": "https://litrossia.ru/item/cherez-116-let-chelyabinskij-fotograf-proshjol-put-prokudina-gorskogo/?utm_source=rss&utm_medium=rss&utm_campaign=cherez-116-let-chelyabinskij-fotograf-proshjol-put-prokudina-gorskogo"
+  },
+  {
+   "title": "Не жизнь коротка, а печаль длинна…",
+   "source": "Литературная Россия",
+   "date": "2026-12-30T01:00:47.000Z",
+   "url": "https://litrossia.ru/item/ne-zhizn-korotka-a-pechal-dlinna/?utm_source=rss&utm_medium=rss&utm_campaign=ne-zhizn-korotka-a-pechal-dlinna"
+  },
+  {
+   "title": "Унтер Пришибеев в литературе",
+   "source": "Литературная Россия",
+   "date": "2026-12-30T00:30:30.000Z",
+   "url": "https://litrossia.ru/item/unter-prishibeev-v-literature/?utm_source=rss&utm_medium=rss&utm_campaign=unter-prishibeev-v-literature"
+  },
+  {
+   "title": "Испанский стыд",
+   "source": "Литературная Россия",
+   "date": "2026-12-30T00:00:10.000Z",
+   "url": "https://litrossia.ru/item/ispanskij-styd/?utm_source=rss&utm_medium=rss&utm_campaign=ispanskij-styd"
+  },
+  {
+   "title": "Размышления о патриотизме",
+   "source": "Литературная Россия",
+   "date": "2026-12-29T23:00:38.000Z",
+   "url": "https://litrossia.ru/item/razmyshleniya-o-patriotizme/?utm_source=rss&utm_medium=rss&utm_campaign=razmyshleniya-o-patriotizme"
+  },
+  {
+   "title": "Я за справедливость!",
+   "source": "Литературная Россия",
+   "date": "2026-12-29T22:45:42.000Z",
+   "url": "https://litrossia.ru/item/ya-za-spravedlivost/?utm_source=rss&utm_medium=rss&utm_campaign=ya-za-spravedlivost"
+  },
+  {
+   "title": "Огрызко вновь на собянинском канале ТВЦ",
+   "source": "Литературная Россия",
+   "date": "2026-12-29T22:30:28.000Z",
+   "url": "https://litrossia.ru/item/ogryzko-vnov-na-sobyaninskom-kanale-tvc/?utm_source=rss&utm_medium=rss&utm_campaign=ogryzko-vnov-na-sobyaninskom-kanale-tvc"
+  },
+  {
+   "title": "Наши авторы в топе у «Комсомолки»",
+   "source": "Литературная Россия",
+   "date": "2026-12-29T22:15:34.000Z",
+   "url": "https://litrossia.ru/item/nashi-avtory-v-tope-u-komsomolki/?utm_source=rss&utm_medium=rss&utm_campaign=nashi-avtory-v-tope-u-komsomolki"
+  },
+  {
+   "title": "Шлём новогодние поздравления 1486-му полку",
+   "source": "Литературная Россия",
+   "date": "2026-12-29T22:00:54.000Z",
+   "url": "https://litrossia.ru/item/shljom-novogodnie-pozdravleniya-1486-mu-polku/?utm_source=rss&utm_medium=rss&utm_campaign=shljom-novogodnie-pozdravleniya-1486-mu-polku"
+  },
+  {
+   "title": "Кто умер в 2026 году: вспоминаем актёров, писателей и прочих фантастических людей",
+   "source": "Мир фантастики",
+   "date": "2026-12-29T20:51:02.000Z",
+   "url": "https://www.mirf.ru/kino/kto-umer-v-2026-godu-aktery-pisateli"
+  },
+  {
+   "title": "«Книги в процессе» на Литрес превращают написание книги в сериал",
+   "source": "Мир фантастики",
+   "date": "2026-12-29T16:15:05.000Z",
+   "url": "https://www.mirf.ru/news/knigi-v-processe-na-litres-prevrashchaut-napisanie-knigi-v-serial"
+  },
+  {
+   "title": "В Москве вручили Премию Центрального федерального округа в области литературы и искусства",
+   "source": "Год литературы",
+   "date": "2026-12-29T13:46:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/29/v-moskve-vruchili-premiiu-centralnogo-federalnogo-okruga-v-oblasti-literatury-i-iskusstva"
+  },
+  {
+   "title": "Классика, книги про нефть и психологию. Что читают дети в России?",
+   "source": "Год литературы",
+   "date": "2026-12-29T11:42:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/29/klassika-knigi-pro-neft-i-psihologiiu-chto-chitaiut-deti-v-rossii"
+  },
+  {
    "title": "Сотрудники сети «Читай-город – Буквоед» назвали книгу о «Смешариках» главной в 2026 году",
    "source": "Год литературы",
    "date": "2026-12-29T10:37:00.000Z",
@@ -13395,6 +13474,12 @@
    "source": "Год литературы",
    "date": "2026-12-29T10:34:00.000Z",
    "url": "https://godliteratury.ru/articles/2026/12/29/tiazhelye-liuks"
+  },
+  {
+   "title": "«На языке говорят не только о прошлом, но и о настоящем». Как в Осетии пытаются сохранить родной язык",
+   "source": "Год литературы",
+   "date": "2026-12-29T10:26:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/29/na-iazyke-govoriat-ne-tolko-o-proshlom-no-i-o-nastoiashchem-kak-v-osetii-pytaiutsia-sohranit-rodnoj-iazyk"
   },
   {
    "title": "В России за два года создали более 40 спектаклей по пьесам современных драматургов",
@@ -13409,6 +13494,12 @@
    "url": "https://godliteratury.ru/articles/2026/12/29/dostoevskij-i-saltykov-shchedrin-tvorcheskie-i-lichnye-sviazi-istorii-sudeb-adresa-na-karte-peterburga"
   },
   {
+   "title": "Самые популярные материалы в 2026-м «Года Литературы»",
+   "source": "Год литературы",
+   "date": "2026-12-29T08:00:00.000Z",
+   "url": "https://godliteratury.ru/articles/2026/12/25/itogi-goda-na-gode-literatury-chto-chitali-v-2026-m"
+  },
+  {
    "title": "Стихи из варежки. Письмо, шитое белыми нитками. Варвара Заборцева",
    "source": "Год литературы",
    "date": "2026-12-29T05:02:00.000Z",
@@ -13421,148 +13512,16 @@
    "url": "https://godliteratury.ru/articles/2026/12/29/detskie-knizhki-pod-yolochku-chto-mozhno-podarit-iunym-chitateliam"
   },
   {
-   "title": "Ранее неизвестные стихи Бродского поступили в Фонтанный дом",
-   "source": "Год литературы",
-   "date": "2026-12-28T13:50:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/28/ranee-neizvestnye-stihi-brodskogo-postupili-v-fontannyj-dom"
-  },
-  {
    "title": "Про Шэдоухарт из Baldur’s Gate 3 выпустят роман-приквел",
    "source": "Мир фантастики",
    "date": "2026-12-28T13:29:02.000Z",
    "url": "https://www.mirf.ru/news/pro-shedouhart-iz-baldur-s-gate-3-vypustyat-roman-prikvel"
   },
   {
-   "title": "Сергей Есенин. «Ветры, ветры, о снежные ветры...»",
-   "source": "Год литературы",
-   "date": "2026-12-28T06:53:00.000Z",
-   "url": "https://godliteratury.ru/articles/2025/12/28/sergej-esenin-vetry-vetry-o-snezhnye-vetry"
-  },
-  {
-   "title": "Лауреаты литературных премий — 2026",
-   "source": "Год литературы",
-   "date": "2026-12-28T04:21:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/28/laureaty-literaturnyh-premij-2026"
-  },
-  {
-   "title": "Под ёлочку. О двух детективных антологиях, которыми можно как закончить старый год, так и начать новый",
-   "source": "Год литературы",
-   "date": "2026-12-27T22:37:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/28/pod-yolochku-o-dvuh-detektivnyh-antologiiah-kotorymi-mozhno-kak-zakonchit-staryj-god-tak-i-nachat-novyj"
-  },
-  {
-   "title": "Rideró: «Книги самиздата теперь можно заказать домой бесплатно»",
-   "source": "Год литературы",
-   "date": "2026-12-27T22:17:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/27/rider-knigi-samizdata-teper-mozhno-zakazat-domoj-besplatno"
-  },
-  {
-   "title": "«Читающая Россия» представила рейтинг лучших книжных фестивалей 2026 года",
-   "source": "Год литературы",
-   "date": "2026-12-27T21:21:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/28/chitaiushchaia-rossiia-predstavila-rejting-luchshih-knizhnyh-festivalej-2026-goda"
-  },
-  {
-   "title": "В предновогодней книжной лавке. Часть I",
-   "source": "Год литературы",
-   "date": "2026-12-27T21:20:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/28/v-prednovogodnej-knizhnoj-lavke-chast-i"
-  },
-  {
-   "title": "Чудо и тайна. Михаил Швыдкой о том, почему Новый год важен для нас",
-   "source": "Год литературы",
-   "date": "2026-12-27T21:02:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/28/chudo-i-tajna-mihail-shvydkoj-o-tom-pochemu-pochemu-novyj-god-vazhen-dlia-nas"
-  },
-  {
-   "title": "Поэтическая премия Майпрайз принимает заявки",
-   "source": "Год литературы",
-   "date": "2026-12-27T19:56:00.000Z",
-   "url": "https://godliteratury.ru/articles/2026/12/25/poeticheskaia-premiia-majprajz-prinimaet-zaiavki"
-  },
-  {
-   "title": "Читаем книгу: А Цюэ, Баошу — «Семицарствие: галактическая сага»",
-   "source": "Мир фантастики",
-   "date": "2026-12-27T09:00:03.000Z",
-   "url": "https://www.mirf.ru/book/chitaem-knigu-a-cue-baoshu-semicarstvie-galakticheskaya-saga"
-  },
-  {
    "title": "Журнал «Cossmass Infinities»",
    "source": "FantLab",
    "date": "2026-12-27T05:00:00.000Z",
    "url": "https://fantlab.ru/news7704"
-  },
-  {
-   "title": "Что почитать из уютного фэнтези? 9 книг о магии и маленьких радостях",
-   "source": "Мир фантастики",
-   "date": "2026-12-26T09:00:04.000Z",
-   "url": "https://www.mirf.ru/book/uutnoe-fentezi-9-knig"
-  },
-  {
-   "title": "Русская литература всё-таки существует",
-   "source": "Литературная Россия",
-   "date": "2026-12-25T11:50:07.000Z",
-   "url": "https://litrossia.ru/item/russkaya-literatura-vsjo-taki-sushhestvuet/?utm_source=rss&utm_medium=rss&utm_campaign=russkaya-literatura-vsjo-taki-sushhestvuet"
-  },
-  {
-   "title": "Человек редкой душевности и искренности",
-   "source": "Литературная Россия",
-   "date": "2026-12-25T10:57:23.000Z",
-   "url": "https://litrossia.ru/item/vasiliju-prohanovu-60-let/?utm_source=rss&utm_medium=rss&utm_campaign=vasiliju-prohanovu-60-let"
-  },
-  {
-   "title": "Десять лет впереди",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T04:00:21.000Z",
-   "url": "https://litrossia.ru/item/desyat-let-vperedi/?utm_source=rss&utm_medium=rss&utm_campaign=desyat-let-vperedi"
-  },
-  {
-   "title": "Поэзия грамотного взросления",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T03:30:09.000Z",
-   "url": "https://litrossia.ru/item/poeziya-gramotnogo-vzrosleniya/?utm_source=rss&utm_medium=rss&utm_campaign=poeziya-gramotnogo-vzrosleniya"
-  },
-  {
-   "title": "Мир, который дышит",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T03:00:46.000Z",
-   "url": "https://litrossia.ru/item/mir-kotoryj-dyshit/?utm_source=rss&utm_medium=rss&utm_campaign=mir-kotoryj-dyshit"
-  },
-  {
-   "title": "Рождение большого писателя",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T02:00:06.000Z",
-   "url": "https://litrossia.ru/item/rozhdenie-bolshogo-pisatelya/?utm_source=rss&utm_medium=rss&utm_campaign=rozhdenie-bolshogo-pisatelya"
-  },
-  {
-   "title": "Клубок заговоров",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T01:30:23.000Z",
-   "url": "https://litrossia.ru/item/klubok-zagovorov/?utm_source=rss&utm_medium=rss&utm_campaign=klubok-zagovorov"
-  },
-  {
-   "title": "Идти больше некуда",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T01:00:37.000Z",
-   "url": "https://litrossia.ru/item/idti-bolshe-nekuda/?utm_source=rss&utm_medium=rss&utm_campaign=idti-bolshe-nekuda"
-  },
-  {
-   "title": "От школьных зарисовок до тысяч читателей",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T00:30:26.000Z",
-   "url": "https://litrossia.ru/item/ot-shkolnyh-zarisovok-do-tysyach-chitatelej/?utm_source=rss&utm_medium=rss&utm_campaign=ot-shkolnyh-zarisovok-do-tysyach-chitatelej"
-  },
-  {
-   "title": "Команда молодости нашей, команда без которой…",
-   "source": "Литературная Россия",
-   "date": "2026-12-24T00:00:02.000Z",
-   "url": "https://litrossia.ru/item/komanda-molodosti-nashej-komanda-bez-kotoroj/?utm_source=rss&utm_medium=rss&utm_campaign=komanda-molodosti-nashej-komanda-bez-kotoroj"
-  },
-  {
-   "title": "Журнал «Crank!»",
-   "source": "FantLab",
-   "date": "2026-12-20T05:00:00.000Z",
-   "url": "https://fantlab.ru/news7672"
   }
  ]
 }
